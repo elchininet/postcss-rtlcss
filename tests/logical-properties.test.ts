@@ -1,5 +1,6 @@
-import postcss, { type Plugin } from 'postcss';
+import postcss from 'postcss';
 import postcssRTLCSS from '../src';
+import postcssPresetEnv from 'postcss-preset-env';
 import { PluginOptions } from '../src/@types';
 import {
     readCSSFile,
@@ -8,11 +9,6 @@ import {
 } from './utils';
 import 'jest-specific-snapshot';
 
-// postcss-preset-env ships ESM only, and Jest can only require an ES module
-// from Node 24.9 on, so load it through a dynamic import at runtime.
-const loadPostcssPresetEnv = async (): Promise<() => Plugin> =>
-    (await (new Function('return import("postcss-preset-env")')() as Promise<{ default: () => Plugin }>)).default;
-
 const BASE_NAME = 'logical-properties';
 
 runTests({}, (pluginOptions: PluginOptions): void => {
@@ -20,11 +16,9 @@ runTests({}, (pluginOptions: PluginOptions): void => {
     describe(`[[Mode: ${pluginOptions.mode}]] runOnExit Tests: `, (): void => {
 
         let input = '';
-        let postcssPresetEnv: () => Plugin;
 
         beforeEach(async (): Promise<void> => {
             input = input || await readCSSFile('logical-properties.css');
-            postcssPresetEnv = postcssPresetEnv ?? await loadPostcssPresetEnv();
         });
 
         it('runOnExit false', (): void => {
