@@ -1,0 +1,85 @@
+.test1 {
+    padding-left: 10px;
+    @media (min-width: 640px) {
+        margin-left: 5px;
+        .test2 {
+            left: 0;
+        }
+    }
+    &:hover {
+        padding-left: 20px;
+    }
+    &::after {
+        right: 0;
+    }
+}
+
+.test3 {
+    color: red;
+    .test4 {
+        .test5 {
+            text-align: left;
+        }
+    }
+}
+
+/*rtl:freeze*/
+.test6 {
+    padding-left: 10px;
+    .test7 {
+        margin-right: 5px;
+    }
+}
+
+/*rtl:freeze*/
+.test10 {
+    @layer base {}
+    padding-left: 10px;
+    .test11 {
+        margin-right: 5px;
+    }
+}
+
+.test12 {
+    padding-left: 1px;
+    @media (min-width: 640px) {
+        .test13 {
+            .test14 {
+                margin-left: 1px;
+            }
+        }
+    }
+}
+
+/*rtl:freeze*/
+.test15 {
+    /* first comment of the declarations */
+    /* second comment of the declarations */
+    padding-left: 1px;
+    /* comment of the nested rule */
+    .test16 {
+        /* comment inside the nested rule */
+        margin-left: 1px;
+    }
+    /* comment of the at-rule without rules */
+    @media (min-width: 640px) {
+        /* only comment of the at-rule */
+    }
+    /* comment of the at-rule with rules */
+    @supports (display: grid) {
+        .test17 {
+            left: 0;
+        }
+    }
+    /* first trailing comment */
+    /* second trailing comment */
+}
+
+/*rtl:raw:
+.test8 {
+    left: 10px;
+    .test9 {
+        right: 5px;
+    }
+}
+*/

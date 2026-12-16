@@ -1,0 +1,61 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`[[Mode: diff]] dirPseudoClass Option Tests:  {dirPseudoClass: true} with nested rules and directives 1`] = `
+".test1 {
+    padding-left: 0;
+    padding-right: 10px;
+
+    @media (min-width: 640px) {
+        margin-left: 0;
+        margin-right: 5px
+    }
+
+    @media (min-width: 640px) {
+        .test2 {
+            left: auto;
+            right: 0;
+        }
+    }
+
+    &:hover {
+        padding-left: 0;
+        padding-right: 20px;
+    }
+
+    &::after {
+        right: auto;
+        left: 0;
+    }
+}
+
+.test3 {
+    .test4 {
+        .test5 {
+            text-align: right;
+        }
+    }
+}
+
+.test12 {
+    padding-left: 0;
+    padding-right: 1px;
+
+    @media (min-width: 640px) {
+        .test13 {
+            .test14 {
+                margin-left: 0;
+                margin-right: 1px;
+            }
+        }
+    }
+}
+
+.test8 {
+    left: 10px;
+
+    .test9 {
+        right: 5px;
+    }
+}
+"
+`;

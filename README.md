@@ -349,6 +349,7 @@ All the options are optional, and a default value will be used if any of them is
 | [rtlPrefix](#ltrprefix-and-rtlprefix)                   | `string` or `string[]`    | `[dir="rtl"]`   | Prefix to use in the right-to-left CSS rules                 |
 | [bothPrefix](#bothprefix)                               | `string` or `string[]`    | `[dir]`         | Prefix to create a new rule that affects both directions when the specificity of the ltr or rtl rules will override its declarations |
 | [prefixSelectorTransformer](#prefixselectortransformer) | `function`                | `null`          | Transform function to have more control over the selectors prefixing logic |
+| [dirPseudoClass](#dirpseudoclass)                       | `boolean`                 | `false`         | Use the `:dir()` pseudo-class on the elements instead of prefixing the rules with `ltrPrefix`, `rtlPrefix` and `bothPrefix`, so every element only matches the rules of its own direction |
 | [safeBothPrefix](#safebothprefix)                       | `boolean`                 | `false`         | Add the `bothPrefix` to those declarations that can be affected by the direction to avoid them being overridden by specificity |
 | [ignorePrefixedRules](#ignoreprefixedrules)             | `boolean`                 | `true`          | Ignores rules that have been prefixed with some of the prefixes contained in `ltrPrefix`, `rtlPrefix`, or `bothPrefix` |
 | [source](#source)                                       | `Source (string)`         | `Source.ltr`    | The direction from which the final CSS will be generated     |
@@ -605,6 +606,136 @@ const options = {
 
 ---
 
+## dirPseudoClass
+
+The default prefixes are attribute selectors that are added to an ancestor of the element (`[dir="rtl"] .test1`). These selectors match if any ancestor has the attribute, so an element placed inside elements with different directions matches the `ltr` and the `rtl` rules at the same time. Take a look at the next `HTML` and `CSS` codes:
+
+```html
+<html dir="rtl">
+    <body>
+        <div dir="ltr">
+            <span class="test1">This element is LTR</span>
+        </div>
+    </body>
+</html>
+```
+
+```css
+[dir="ltr"] .test1 {
+    padding-left: 10px;
+}
+
+[dir="rtl"] .test1 {
+    padding-right: 10px;
+}
+```
+
+The `span` element gets both paddings, because it has an ancestor with `dir="ltr"` and another one with `dir="rtl"`.
+
+If `dirPseudoClass` is `true`, the rules are prefixed with the [:dir()](https://developer.mozilla.org/en-US/docs/Web/CSS/:dir) pseudo-class on the element itself. `:dir()` matches the direction of the element: its own `dir` attribute or, if it doesn't have one, the one inherited from the closest ancestor with a `dir` attribute (`dir="auto"` is resolved from the content). This way every element matches only the rules of its own direction no matter how many levels of nested directions there are, and the specificity of the rules is the same as using the default prefixes (one pseudo-class instead of one attribute selector).
+
+##### input
+
+```css
+.test1 {
+    padding-left: 10px;
+}
+
+.test2::before {
+    left: 0;
+}
+
+.test3 {
+    color: red;
+    margin-left: 5px;
+
+    .test4 {
+        text-align: left;
+    }
+}
+```
+
+##### dirPseudoClass true
+
+```javascript
+const options = { dirPseudoClass: true };
+```
+
+##### output
+
+```css
+.test1:dir(ltr) {
+    padding-left: 10px;
+}
+
+.test1:dir(rtl) {
+    padding-right: 10px;
+}
+
+.test2:dir(ltr)::before {
+    left: 0;
+}
+
+.test2:dir(rtl)::before {
+    right: 0;
+}
+
+.test3 {
+    color: red;
+}
+
+.test3:dir(ltr) {
+    margin-left: 5px;
+}
+
+.test3 {
+    .test4:dir(ltr) {
+        text-align: left;
+    }
+}
+
+.test3:dir(rtl) {
+    margin-right: 5px;
+}
+
+.test3 {
+    .test4:dir(rtl) {
+        text-align: right;
+    }
+}
+```
+
+>[!NOTE]
+>* The pseudo-class is added at the end of the selector, before any pseudo-element (`::before`, `::placeholder`, `::-webkit-scrollbar`, or the legacy `:before`, `:after`, `:first-line`, and `:first-letter`). Selectors using `html`, `:root` or `::view-transition` don't need special treatment (`html:dir(rtl)`, `:root:dir(rtl)`, `:dir(rtl)::view-transition-old(root)`).
+>* `::ng-deep` and `::v-deep` are treated as combinators, so the pseudo-class is added to the element after them (`.test1 ::ng-deep .test2:dir(rtl)`).
+>* Vue replaces `:deep()`, `:slotted()`, and `:global()` (and their `::v-deep()`, `::v-slotted()`, and `::v-global()` aliases) with their argument, so the pseudo-class is added inside them (`.test1 :deep(.test2:dir(rtl)::placeholder)`, `.test1 :global(.test2:dir(rtl))`). This gives the same result with the `:global()` of CSS Modules and Svelte.
+>* The shadow host can only be matched with `:host` or `:host()`, so the pseudo-class is added inside them (`:host(:dir(rtl))`, `:host(.test1:dir(rtl))`). `:host-context()` and `:host` inside other pseudo-classes (e.g. `:is(:host, .test1)`) are not supported: the pseudo-class is added after them, where it can't match the shadow host.
+>* `::slotted()` styles the slotted element, so the pseudo-class is added inside its argument (`slot::slotted(span:dir(rtl))`). To keep the selector valid in every browser, it is not added after `::part()` but to the shadow host (`x-element:dir(rtl)::part(label)`), so a part with a different direction than its host will get the rules of the host's direction.
+>* In nested rules, the pseudo-class is added to the rules containing the declarations. If a rule contains flipped declarations and nested rules, its declarations are moved to a new rule placed before the nested ones, otherwise the nested rules would depend on the direction of their parent. This changes the cascade order if a nested rule with the same specificity targets the same element and comes before those declarations (e.g. `.test1 { & { left: 1px; } left: 2px; }`). At-rules without a body (e.g. Sass `@include`) are moved with the declarations, so the rules created by a mixin there will depend on the direction of their parent.
+>* `ltrPrefix`, `rtlPrefix`, and `bothPrefix` are not used to prefix the rules if this option is `true`. `:dir(ltr)` and `:dir(rtl)` are used instead, and the rules that need the `bothPrefix` are prefixed with both pseudo-classes (`.test1:dir(ltr), .test1:dir(rtl)`).
+>* If `ignorePrefixedRules` is `true`, the rules containing the `:dir()` pseudo-class are ignored, as well as the ones containing `ltrPrefix`, `rtlPrefix`, or `bothPrefix` (`[dir="ltr"]`, `[dir="rtl"]`, and `[dir]` by default). As with these prefixes, a rule is ignored if any of its selectors contains them, so `.test1, .test2:dir(rtl)` is not flipped for `.test1` either.
+>* If a `prefixSelectorTransformer` function is used, it receives `:dir(ltr)` or `:dir(rtl)` as the prefix.
+>* The `diff` mode doesn't add prefixes, so the only change in its output is that the rules containing the `:dir()` pseudo-class are ignored if `ignorePrefixedRules` is `true`.
+
+The `:dir()` pseudo-class is supported in Chrome and Edge 120+, Firefox 49+, and Safari 16.4+.
+
+>[!WARNING]
+>Some tools transpile `:dir()` when the configured targets include browsers that don't support it, and the result brings the issue back:
+>* [postcss-preset-env](https://github.com/csstools/postcss-plugins/tree/main/plugin-packs/postcss-preset-env) converts `.test1:dir(rtl)` into `[dir="rtl"] .test1`.
+>* [Lightning CSS](https://lightningcss.dev/), the default CSS minifier since Vite 8, converts it into `:lang()` pseudo-classes with a list of right-to-left languages. `:lang()` depends on the `lang` attribute and not on the `dir` one. Vite's default `build.cssTarget` includes Chrome and Edge 111, so this happens with the default configuration.
+>
+>Make sure that the targets of these tools support `:dir()`. For example, in Vite (`build.cssTarget` sets the targets of the CSS minification):
+>
+>```javascript
+>export default defineConfig({
+>    build: {
+>        cssTarget: ['chrome120', 'edge120', 'firefox114', 'safari16.4', 'ios16.4']
+>    }
+>});
+>```
+
+---
+
 ## safeBothPrefix
 
 This option will add the `boxPrefix` option to those declarations that can be flipped, no matter if they are not overridden in the same rule. This avoids them being overridden by [specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity) of other flipped declarations contained in other rules. For example, let's consider that we have a `div` element with the next rules:
@@ -675,7 +806,7 @@ As `test2` has the same level of specificity as `test1`, now the result is that 
 
 ## ignorePrefixedRules
 
-This option is to ignore the rules that have been prefixed with one of the prefixes contained in `ltrPrefix`, `rtlPrefix`, or `bothPrefix`:
+This option is to ignore the rules that have been prefixed with one of the prefixes contained in `ltrPrefix`, `rtlPrefix`, or `bothPrefix` (or with the `:dir()` pseudo-class if [dirPseudoClass](#dirpseudoclass) is `true`):
 
 ##### input
 

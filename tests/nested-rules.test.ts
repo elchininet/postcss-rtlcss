@@ -47,6 +47,24 @@ runTests({}, (pluginOptions: PluginOptions): void => {
             expect(output.warnings()).toHaveLength(0);
         });
 
+        it('{source: ltr} dirPseudoClass: true', (): void => {
+            const options: PluginOptions = { ...pluginOptions, source: Source.ltr, dirPseudoClass: true };
+            const output = postcss([postcssRTLCSS(options)]).process(input);
+            expect(output.css).toMatchSpecificSnapshot(
+                createSnapshotFileName(BASE_NAME,'source-ltr-dir-pseudo-class-true', pluginOptions.mode)
+            );
+            expect(output.warnings()).toHaveLength(0);
+        });
+
+        it('{source: rtl} dirPseudoClass: true processRuleNames: true', (): void => {
+            const options: PluginOptions = { ...pluginOptions, source: Source.rtl, dirPseudoClass: true, processRuleNames: true };
+            const output = postcss([postcssRTLCSS(options)]).process(input);
+            expect(output.css).toMatchSpecificSnapshot(
+                createSnapshotFileName(BASE_NAME,'source-rtl-dir-pseudo-class-true-process-rule-names-true', pluginOptions.mode)
+            );
+            expect(output.warnings()).toHaveLength(0);
+        });
+
         it('{source: ltr} processRuleNames: true', (): void => {
             const options: PluginOptions = { ...pluginOptions, source: Source.ltr, processRuleNames: true };
             const output = postcss([postcssRTLCSS(options)]).process(input);

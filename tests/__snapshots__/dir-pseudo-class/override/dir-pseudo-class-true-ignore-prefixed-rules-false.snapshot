@@ -1,0 +1,393 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`[[Mode: override]] dirPseudoClass Option Tests:  {dirPseudoClass: true} and {ignorePrefixedRules: false} 1`] = `
+".test1 {
+    padding-left: 10px;
+}
+
+.test1:dir(rtl) {
+    padding-left: 0;
+    padding-right: 10px;
+}
+
+.test2 .test3 > .test4 {
+    margin-right: 5px;
+}
+
+.test2 .test3 > .test4:dir(rtl) {
+    margin-right: 0;
+    margin-left: 5px;
+}
+
+.test5::after, .test6:before {
+    left: 0;
+}
+
+.test5:dir(rtl)::after, .test6:dir(rtl):before {
+    left: auto;
+    right: 0;
+}
+
+.test7:hover:first-letter {
+    float: left;
+}
+
+.test7:hover:dir(rtl):first-letter {
+    float: right;
+}
+
+.test8::-webkit-scrollbar-thumb:hover {
+    border-left: 1px solid;
+}
+
+.test8:dir(rtl)::-webkit-scrollbar-thumb:hover {
+    border-left: none;
+    border-right: 1px solid;
+}
+
+.test9::placeholder {
+    text-align: left;
+}
+
+.test9:dir(rtl)::placeholder {
+    text-align: right;
+}
+
+.hover\\:test10:hover {
+    padding-right: 4px;
+}
+
+.hover\\:test10:hover:dir(rtl) {
+    padding-right: 0;
+    padding-left: 4px;
+}
+
+.after\\:test11::after {
+    margin-left: 2px;
+}
+
+.after\\:test11:dir(rtl)::after {
+    margin-left: 0;
+    margin-right: 2px;
+}
+
+.test12:not(.test13)::before {
+    right: 0;
+}
+
+.test12:not(.test13):dir(rtl)::before {
+    right: auto;
+    left: 0;
+}
+
+.test14:has(> button:focus) {
+    padding-left: 0;
+}
+
+.test14:has(> button:focus):dir(rtl) {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+[data-label="a::b"] .test15 {
+    border-right-width: 2px;
+}
+
+[data-label="a::b"] .test15:dir(rtl) {
+    border-right-width: medium;
+    border-left-width: 2px;
+}
+
+html {
+    direction: ltr;
+}
+
+html:dir(rtl) {
+    direction: rtl;
+}
+
+html .test16 {
+    text-align: right;
+}
+
+html .test16:dir(rtl) {
+    text-align: left;
+}
+
+:root {
+    --custom-left: 10px;
+    left: var(--custom-left);
+}
+
+:root:dir(rtl) {
+    left: auto;
+    right: var(--custom-left);
+}
+
+:root .test17 {
+    float: left;
+}
+
+:root .test17:dir(rtl) {
+    float: right;
+}
+
+::view-transition-old(root) {
+    left: 0;
+}
+
+:dir(rtl)::view-transition-old(root) {
+    left: auto;
+    right: 0;
+}
+
+* {
+    padding-left: 0;
+}
+
+*:dir(rtl) {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.test20::before {
+    background: url("/icons/arrow.png");
+    background-color: #FFF;
+    background-position: 10px 20px;
+}
+
+.test20:dir(rtl)::before {
+    background-position: right 10px top 20px;
+}
+
+.test21 ::ng-deep .test22 {
+    margin-left: 4px;
+}
+
+.test21 ::ng-deep .test22:dir(rtl) {
+    margin-left: 0;
+    margin-right: 4px;
+}
+
+.test23 ::v-deep .test24::after {
+    left: 0;
+}
+
+.test23 ::v-deep .test24:dir(rtl)::after {
+    left: auto;
+    right: 0;
+}
+
+.test25 ::v-deep(.test26) {
+    padding-right: 2px;
+}
+
+.test25 ::v-deep(.test26:dir(rtl)) {
+    padding-right: 0;
+    padding-left: 2px;
+}
+
+slot::slotted(span) {
+    margin-left: 1px;
+}
+
+slot::slotted(span:dir(rtl)) {
+    margin-left: 0;
+    margin-right: 1px;
+}
+
+.test27/*::marker*/.test28 {
+    left: 2px;
+}
+
+.test27/*::marker*/.test28:dir(rtl) {
+    left: auto;
+    right: 2px;
+}
+
+[data-label=":dir(rtl)"] .test29 {
+    padding-left: 3px;
+}
+
+[data-label=":dir(rtl)"] .test29:dir(rtl) {
+    padding-left: 0;
+    padding-right: 3px;
+}
+
+.test30:DIR(rtl) {
+    padding-left: 4px;
+}
+
+.test30:DIR(rtl):dir(rtl) {
+    padding-left: 0;
+    padding-right: 4px;
+}
+
+.test31, .test32:dir(rtl) {
+    padding-left: 5px;
+}
+
+.test31:dir(rtl), .test32:dir(rtl):dir(rtl) {
+    padding-left: 0;
+    padding-right: 5px;
+}
+
+:host {
+    padding-left: 6px;
+}
+
+:host(:dir(rtl)) {
+    padding-left: 0;
+    padding-right: 6px;
+}
+
+:host(.test33) {
+    margin-left: 6px;
+}
+
+:host(.test33:dir(rtl)) {
+    margin-left: 0;
+    margin-right: 6px;
+}
+
+:host( .test34 )::before {
+    left: 0;
+}
+
+:host( .test34:dir(rtl) )::before {
+    left: auto;
+    right: 0;
+}
+
+:host .test35 {
+    padding-right: 6px;
+}
+
+:host .test35:dir(rtl) {
+    padding-right: 0;
+    padding-left: 6px;
+}
+
+slot::slotted(span ) {
+    margin-right: 1px;
+}
+
+slot::slotted(span:dir(rtl) ) {
+    margin-right: 0;
+    margin-left: 1px;
+}
+
+slot::slotted(
+    .test36
+) {
+    left: 1px;
+}
+
+slot::slotted(
+    .test36:dir(rtl)
+) {
+    left: auto;
+    right: 1px;
+}
+
+.test37 :global(.test38) {
+    padding-left: 7px;
+}
+
+.test37 :global(.test38:dir(rtl)) {
+    padding-left: 0;
+    padding-right: 7px;
+}
+
+::v-global( .test39 )::before {
+    left: 7px;
+}
+
+::v-global( .test39:dir(rtl) )::before {
+    left: auto;
+    right: 7px;
+}
+
+:global .test40 {
+    margin-left: 7px;
+}
+
+:global .test40:dir(rtl) {
+    margin-left: 0;
+    margin-right: 7px;
+}
+
+slot::slotted(.test41\\ ) {
+    right: 7px;
+}
+
+slot::slotted(.test41\\ :dir(rtl)) {
+    right: auto;
+    left: 7px;
+}
+
+:global(.test42::before) {
+    left: 8px;
+}
+
+:global(.test42:dir(rtl)::before) {
+    left: auto;
+    right: 8px;
+}
+
+:global(.test43, .test44 ) {
+    padding-left: 8px;
+}
+
+:global(.test43:dir(rtl), .test44:dir(rtl) ) {
+    padding-left: 0;
+    padding-right: 8px;
+}
+
+/* the class name ends with a no-break space (U+00A0), which is not whitespace in CSS */
+slot::slotted(.test45 ) {
+    margin-left: 8px;
+}
+
+slot::slotted(.test45 :dir(rtl)) {
+    margin-left: 0;
+    margin-right: 8px;
+}
+
+.test46 :deep(.test47::placeholder) {
+    padding-left: 9px;
+}
+
+.test46 :deep(.test47:dir(rtl)::placeholder) {
+    padding-left: 0;
+    padding-right: 9px;
+}
+
+.test48 :slotted(.test49)::before {
+    left: 9px;
+}
+
+.test48 :slotted(.test49:dir(rtl))::before {
+    left: auto;
+    right: 9px;
+}
+
+.test18:dir(rtl) {
+    padding-left: 0;
+}
+
+.test18:dir(rtl):dir(rtl) {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+[dir="rtl"] .test19 {
+    margin-left: 0;
+}
+
+[dir="rtl"] .test19:dir(rtl) {
+    margin-left: 0;
+    margin-right: 0;
+}
+"
+`;

@@ -139,7 +139,11 @@ export const insertRuleIntoStore = (
         ruleBoth,
         ruleSafe
     };
-    if (store.options.mode !== Mode.diff) {
+    // With dirPseudoClass the prefixes are added once the rules are complete (check appendRules)
+    if (
+        store.options.mode !== Mode.diff &&
+        !store.options.dirPseudoClass
+    ) {
         addProperSelectorPrefixes(
             ruleFlipped,
             ruleFlippedSecond,
@@ -261,6 +265,17 @@ export const appendRules = (): void => {
         }
         removeEmptyRules(rule);
         cleanRules(rule, ruleLTR, ruleRTL, ruleBoth, ruleSafe);
+        if (
+            store.options.mode !== Mode.diff &&
+            store.options.dirPseudoClass
+        ) {
+            addProperSelectorPrefixes(
+                ruleLTR,
+                ruleRTL,
+                ruleBoth,
+                ruleSafe
+            );
+        }
     });
 };
 

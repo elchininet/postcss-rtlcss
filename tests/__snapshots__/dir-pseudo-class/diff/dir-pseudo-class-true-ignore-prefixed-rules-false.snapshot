@@ -1,0 +1,215 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`[[Mode: diff]] dirPseudoClass Option Tests:  {dirPseudoClass: true} and {ignorePrefixedRules: false} 1`] = `
+".test1 {
+    padding-left: 0;
+    padding-right: 10px;
+}
+
+.test2 .test3 > .test4 {
+    margin-right: 0;
+    margin-left: 5px;
+}
+
+.test5::after, .test6:before {
+    left: auto;
+    right: 0;
+}
+
+.test7:hover:first-letter {
+    float: right;
+}
+
+.test8::-webkit-scrollbar-thumb:hover {
+    border-left: none;
+    border-right: 1px solid;
+}
+
+.test9::placeholder {
+    text-align: right;
+}
+
+.hover\\:test10:hover {
+    padding-right: 0;
+    padding-left: 4px;
+}
+
+.after\\:test11::after {
+    margin-left: 0;
+    margin-right: 2px;
+}
+
+.test12:not(.test13)::before {
+    right: auto;
+    left: 0;
+}
+
+.test14:has(> button:focus) {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+[data-label="a::b"] .test15 {
+    border-right-width: medium;
+    border-left-width: 2px;
+}
+
+html {
+    direction: rtl;
+}
+
+html .test16 {
+    text-align: left;
+}
+
+:root {
+    left: auto;
+    right: var(--custom-left);
+}
+
+:root .test17 {
+    float: right;
+}
+
+::view-transition-old(root) {
+    left: auto;
+    right: 0;
+}
+
+* {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.test20::before {
+    background-position: right 10px top 20px;
+}
+
+.test21 ::ng-deep .test22 {
+    margin-left: 0;
+    margin-right: 4px;
+}
+
+.test23 ::v-deep .test24::after {
+    left: auto;
+    right: 0;
+}
+
+.test25 ::v-deep(.test26) {
+    padding-right: 0;
+    padding-left: 2px;
+}
+
+slot::slotted(span) {
+    margin-left: 0;
+    margin-right: 1px;
+}
+
+.test27/*::marker*/.test28 {
+    left: auto;
+    right: 2px;
+}
+
+[data-label=":dir(rtl)"] .test29 {
+    padding-left: 0;
+    padding-right: 3px;
+}
+
+.test30:DIR(rtl) {
+    padding-left: 0;
+    padding-right: 4px;
+}
+
+.test31, .test32:dir(rtl) {
+    padding-left: 0;
+    padding-right: 5px;
+}
+
+:host {
+    padding-left: 0;
+    padding-right: 6px;
+}
+
+:host(.test33) {
+    margin-left: 0;
+    margin-right: 6px;
+}
+
+:host( .test34 )::before {
+    left: auto;
+    right: 0;
+}
+
+:host .test35 {
+    padding-right: 0;
+    padding-left: 6px;
+}
+
+slot::slotted(span ) {
+    margin-right: 0;
+    margin-left: 1px;
+}
+
+slot::slotted(
+    .test36
+) {
+    left: auto;
+    right: 1px;
+}
+
+.test37 :global(.test38) {
+    padding-left: 0;
+    padding-right: 7px;
+}
+
+::v-global( .test39 )::before {
+    left: auto;
+    right: 7px;
+}
+
+:global .test40 {
+    margin-left: 0;
+    margin-right: 7px;
+}
+
+slot::slotted(.test41\\ ) {
+    right: auto;
+    left: 7px;
+}
+
+:global(.test42::before) {
+    left: auto;
+    right: 8px;
+}
+
+:global(.test43, .test44 ) {
+    padding-left: 0;
+    padding-right: 8px;
+}
+
+slot::slotted(.test45 ) {
+    margin-left: 0;
+    margin-right: 8px;
+}
+
+.test46 :deep(.test47::placeholder) {
+    padding-left: 0;
+    padding-right: 9px;
+}
+
+.test48 :slotted(.test49)::before {
+    left: auto;
+    right: 9px;
+}
+
+.test18:dir(rtl) {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+[dir="rtl"] .test19 {
+    margin-left: 0;
+    margin-right: 0;
+}
+"
+`;

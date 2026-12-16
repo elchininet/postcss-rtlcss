@@ -1,0 +1,177 @@
+.test1 {
+    padding-left: 10px;
+}
+
+.test2 .test3 > .test4 {
+    margin-right: 5px;
+}
+
+.test5::after, .test6:before {
+    left: 0;
+}
+
+.test7:hover:first-letter {
+    float: left;
+}
+
+.test8::-webkit-scrollbar-thumb:hover {
+    border-left: 1px solid;
+}
+
+.test9::placeholder {
+    text-align: left;
+}
+
+.hover\:test10:hover {
+    padding-right: 4px;
+}
+
+.after\:test11::after {
+    margin-left: 2px;
+}
+
+.test12:not(.test13)::before {
+    right: 0;
+}
+
+.test14:has(> button:focus) {
+    padding-left: 0;
+}
+
+[data-label="a::b"] .test15 {
+    border-right-width: 2px;
+}
+
+html {
+    direction: ltr;
+}
+
+html .test16 {
+    text-align: right;
+}
+
+:root {
+    --custom-left: 10px;
+    left: var(--custom-left);
+}
+
+:root .test17 {
+    float: left;
+}
+
+::view-transition-old(root) {
+    left: 0;
+}
+
+* {
+    padding-left: 0;
+}
+
+.test20::before {
+    background: url("/icons/arrow.png");
+    background-color: #FFF;
+    background-position: 10px 20px;
+}
+
+.test21 ::ng-deep .test22 {
+    margin-left: 4px;
+}
+
+.test23 ::v-deep .test24::after {
+    left: 0;
+}
+
+.test25 ::v-deep(.test26) {
+    padding-right: 2px;
+}
+
+slot::slotted(span) {
+    margin-left: 1px;
+}
+
+.test27/*::marker*/.test28 {
+    left: 2px;
+}
+
+[data-label=":dir(rtl)"] .test29 {
+    padding-left: 3px;
+}
+
+.test30:DIR(rtl) {
+    padding-left: 4px;
+}
+
+.test31, .test32:dir(rtl) {
+    padding-left: 5px;
+}
+
+:host {
+    padding-left: 6px;
+}
+
+:host(.test33) {
+    margin-left: 6px;
+}
+
+:host( .test34 )::before {
+    left: 0;
+}
+
+:host .test35 {
+    padding-right: 6px;
+}
+
+slot::slotted(span ) {
+    margin-right: 1px;
+}
+
+slot::slotted(
+    .test36
+) {
+    left: 1px;
+}
+
+.test37 :global(.test38) {
+    padding-left: 7px;
+}
+
+::v-global( .test39 )::before {
+    left: 7px;
+}
+
+:global .test40 {
+    margin-left: 7px;
+}
+
+slot::slotted(.test41\ ) {
+    right: 7px;
+}
+
+:global(.test42::before) {
+    left: 8px;
+}
+
+:global(.test43, .test44 ) {
+    padding-left: 8px;
+}
+
+/* the class name ends with a no-break space (U+00A0), which is not whitespace in CSS */
+slot::slotted(.test45 ) {
+    margin-left: 8px;
+}
+
+.test46 :deep(.test47::placeholder) {
+    padding-left: 9px;
+}
+
+.test48 :slotted(.test49)::before {
+    left: 9px;
+}
+
+.test18:dir(rtl) {
+    padding-left: 0;
+}
+
+[dir="rtl"] .test19 {
+    margin-left: 0;
+}

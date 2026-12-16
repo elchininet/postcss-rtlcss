@@ -63,6 +63,15 @@ runTests({}, (pluginOptions: PluginOptions): void => {
             expect(output.warnings()).toHaveLength(0);
         });
 
+        it('dirPseudoClass: true', (): void => {
+            const options: PluginOptions = { ...pluginOptions, dirPseudoClass: true };
+            const output = postcss([postcssRTLCSS(options)]).process(input);
+            expect(output.css).toMatchSpecificSnapshot(
+                createSnapshotFileName(BASE_NAME,'dir-pseudo-class-true', pluginOptions.mode)
+            );
+            expect(output.warnings()).toHaveLength(0);
+        });
+
         it('prefixSelectorTransformer with default prefixes', (): void => {
             const transformer = (prefix: string, selector: string) => {
                 if (!selector.startsWith('html') && selector.indexOf(':root') < 0) {

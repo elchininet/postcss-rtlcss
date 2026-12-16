@@ -1,0 +1,261 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`[[Mode: combined]] Nested rules tests:  {source: ltr} dirPseudoClass: true 1`] = `
+".test1 {
+    color: red;
+
+    .test2 {
+        padding: 5px;
+        width: 100%;
+    }
+}
+
+.test1:dir(ltr) {
+    left: 10px;
+}
+
+.test1 {
+    .test2:dir(ltr) {
+        text-align: left;
+    }
+}
+
+.test1:dir(rtl) {
+    right: 10px;
+}
+
+.test1 {
+    .test2:dir(rtl) {
+        text-align: right;
+    }
+}
+
+.test3 {
+    &.test4 {
+        color: black;
+    }
+
+    &.test5 {
+        padding: 5px
+    }
+}
+
+.test3:dir(ltr) {
+    left: 10px;
+}
+
+.test3 {
+    &.test4:dir(ltr) {
+        margin-left: 20px;
+    }
+
+    &.test5 {
+        span:dir(ltr) {
+            text-align: left;
+        }
+    }
+}
+
+.test3:dir(rtl) {
+    right: 10px;
+}
+
+.test3 {
+    &.test4:dir(rtl) {
+        margin-right: 20px;
+    }
+
+    &.test5 {
+        span:dir(rtl) {
+            text-align: right;
+        }
+    }
+}
+
+.test6 {
+    display: flex;
+
+    .global & {
+        color: white;
+
+        div {
+            margin: 0 auto;
+        }
+    }
+
+    .test7 {
+        .global & {
+            background-color: #FFF;
+
+            ::after {
+                content: "";
+                display: block;
+            }
+        }
+    }
+}
+
+.test6 {
+    .global &:dir(ltr) {
+        padding: 5px 10px 5px 5px;
+        border-left-color: #666;
+    }
+
+    .global & {
+        div:dir(ltr) {
+            padding-left: 20px;
+        }
+    }
+
+    .test7 {
+        .global & {
+            :dir(ltr)::after {
+                text-align: left;
+            }
+        }
+    }
+}
+
+.test6 {
+    .global &:dir(rtl) {
+        padding: 5px 5px 5px 10px;
+        border-right-color: #666;
+    }
+
+    .global & {
+        div:dir(rtl) {
+            padding-right: 20px;
+        }
+    }
+
+    .test7 {
+        .global & {
+            :dir(rtl)::after {
+                text-align: right;
+            }
+        }
+    }
+}
+
+@supports (display: contents) and (display: grid) {
+    .test8 {
+        color: red;
+    }
+
+    .test8:dir(ltr) {
+        left: 10px;
+        text-align: left;
+    }
+
+    .test8:dir(rtl) {
+        right: 10px;
+        text-align: right;
+    }
+
+    @media screen and (max-width: 800px) {
+        .test9:dir(ltr) {
+            padding: 0 0.6em 0 1.7em;
+        }
+
+        .test9:dir(rtl) {
+            padding: 0 1.7em 0 0.6em;
+        }
+    }
+}
+
+@media screen and (max-width: 800px) {
+    @supports (display: contents) and (display: grid) {
+        .test10:dir(ltr) {
+            padding: 0 0.6em 0 1.7em;
+        }
+
+        .test10:dir(rtl) {
+            padding: 0 1.7em 0 0.6em;
+        }
+    }
+}
+
+.test11 {
+    .test12 {
+        @media (orientation: landscape) {
+            grid-auto-flow: column;
+
+            @media (min-width: 1024px) {
+                position: relative;
+                max-inline-size: 1024px;
+            }
+        }
+
+        @media screen and (min-width: 800px) {
+            background: none;
+            color: red;
+        }
+    }
+
+    .test13-left {
+        content: "\\f007";
+    }
+
+    .test13-right {
+        content: "\\f010";
+    }
+}
+
+.test11 {
+    .test12:dir(ltr) {
+        @media (orientation: landscape) {
+            @media (min-width: 1024px) {
+                padding: 10px 5px 20px 2px;
+            }
+        }
+
+        @media screen and (min-width: 800px) {
+            left: 10px;
+        }
+    }
+
+    .test13:dir(ltr) {
+        text-align: right;
+    }
+}
+
+.test11 {
+    .test12:dir(rtl) {
+        @media (orientation: landscape) {
+            @media (min-width: 1024px) {
+                padding: 10px 2px 20px 5px;
+            }
+        }
+
+        @media screen and (min-width: 800px) {
+            right: 10px;
+        }
+    }
+
+    .test13:dir(rtl) {
+        text-align: left;
+    }
+}
+
+@mixin padding {
+    padding-left: 10px;
+}
+
+.test14 {
+   @include padding;
+}
+
+@layer utilities {
+  .sm\\:pl-8:dir(ltr) {
+    @media (width >= 40rem) {
+      padding-left: calc(var(--spacing) * 8);
+    }
+  }
+
+  .sm\\:pl-8:dir(rtl) {
+    @media (width >= 40rem) {
+      padding-right: calc(var(--spacing) * 8);
+    }
+  }
+}"
+`;

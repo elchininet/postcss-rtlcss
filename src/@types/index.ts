@@ -71,6 +71,7 @@ export interface PluginOptions {
     rtlPrefix?: strings;
     bothPrefix?: strings;
     prefixSelectorTransformer?: PrefixSelectorTransformer;
+    dirPseudoClass?: boolean;
     safeBothPrefix?: boolean;
     ignorePrefixedRules?: boolean;
     source?: SourceValue;

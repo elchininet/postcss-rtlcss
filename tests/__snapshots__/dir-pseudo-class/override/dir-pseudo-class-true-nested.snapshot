@@ -1,0 +1,149 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`[[Mode: override]] dirPseudoClass Option Tests:  {dirPseudoClass: true} with nested rules and directives 1`] = `
+".test1 {
+    padding-left: 10px;
+
+    @media (min-width: 640px) {
+        margin-left: 5px;
+
+        .test2 {
+            left: 0;
+        }
+    }
+
+    &:hover {
+        padding-left: 20px;
+    }
+
+    &::after {
+        right: 0;
+    }
+}
+
+.test1:dir(rtl) {
+    padding-left: 0;
+    padding-right: 10px;
+
+    @media (min-width: 640px) {
+        margin-left: 0;
+        margin-right: 5px;
+    }
+}
+
+.test1 {
+    @media (min-width: 640px) {
+        .test2:dir(rtl) {
+            left: auto;
+            right: 0;
+        }
+    }
+
+    &:hover:dir(rtl) {
+        padding-left: 0;
+        padding-right: 20px;
+    }
+
+    &:dir(rtl)::after {
+        right: auto;
+        left: 0;
+    }
+}
+
+.test3 {
+    color: red;
+
+    .test4 {
+        .test5 {
+            text-align: left;
+        }
+    }
+}
+
+.test3 {
+    .test4 {
+        .test5:dir(rtl) {
+            text-align: right;
+        }
+    }
+}
+
+.test6 {
+    padding-left: 10px;
+
+    .test7 {
+        margin-right: 5px;
+    }
+}
+
+.test10 {
+    @layer base {}
+    padding-left: 10px;
+
+    .test11 {
+        margin-right: 5px;
+    }
+}
+
+.test12 {
+    padding-left: 1px;
+
+    @media (min-width: 640px) {
+        .test13 {
+            .test14 {
+                margin-left: 1px;
+            }
+        }
+    }
+}
+
+.test12:dir(rtl) {
+    padding-left: 0;
+    padding-right: 1px;
+}
+
+.test12 {
+    @media (min-width: 640px) {
+        .test13 {
+            .test14:dir(rtl) {
+                margin-left: 0;
+                margin-right: 1px;
+            }
+        }
+    }
+}
+
+.test15 {
+    /* first comment of the declarations */
+    /* second comment of the declarations */
+    padding-left: 1px;
+    /* comment of the nested rule */
+    .test16 {
+        /* comment inside the nested rule */
+        margin-left: 1px;
+    }
+    /* comment of the at-rule without rules */
+    @media (min-width: 640px) {
+        /* only comment of the at-rule */
+    }
+    /* comment of the at-rule with rules */
+    @supports (display: grid) {
+        .test17 {
+            left: 0;
+        }
+    }
+    /* first trailing comment */
+    /* second trailing comment */
+}
+
+.test8:dir(rtl) {
+    left: 10px;
+}
+
+.test8 {
+    .test9:dir(rtl) {
+        right: 5px;
+    }
+}
+"
+`;
