@@ -1,0 +1,269 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`[[Mode: combined]] Nested rules tests:  {source: rtl} processRuleNames: true prefixInnermostRules: true 1`] = `
+".test1 {
+    color: red;
+
+    .test2 {
+        padding: 5px;
+        width: 100%;
+    }
+}
+
+[dir="rtl"] .test1 {
+    left: 10px;
+}
+
+.test1 {
+    [dir="rtl"] & .test2 {
+        text-align: left;
+    }
+}
+
+[dir="ltr"] .test1 {
+    right: 10px;
+}
+
+.test1 {
+    [dir="ltr"] & .test2 {
+        text-align: right;
+    }
+}
+
+.test3 {
+    &.test4 {
+        color: black;
+    }
+
+    &.test5 {
+        padding: 5px
+    }
+}
+
+[dir="rtl"] .test3 {
+    left: 10px;
+}
+
+.test3 {
+    [dir="rtl"] &.test4 {
+        margin-left: 20px;
+    }
+
+    &.test5 {
+        [dir="rtl"] & span {
+            text-align: left;
+        }
+    }
+}
+
+[dir="ltr"] .test3 {
+    right: 10px;
+}
+
+.test3 {
+    [dir="ltr"] &.test4 {
+        margin-right: 20px;
+    }
+
+    &.test5 {
+        [dir="ltr"] & span {
+            text-align: right;
+        }
+    }
+}
+
+.test6 {
+    display: flex;
+
+    .global & {
+        color: white;
+
+        div {
+            margin: 0 auto;
+        }
+    }
+
+    .test7 {
+        .global & {
+            background-color: #FFF;
+
+            ::after {
+                content: "";
+                display: block;
+            }
+        }
+    }
+}
+
+.test6 {
+    [dir="rtl"] .global & {
+        padding: 5px 10px 5px 5px;
+        border-left-color: #666;
+    }
+
+    .global & {
+        [dir="rtl"] & div {
+            padding-left: 20px;
+        }
+    }
+
+    .test7 {
+        .global & {
+            [dir="rtl"] & ::after {
+                text-align: left;
+            }
+        }
+    }
+}
+
+.test6 {
+    [dir="ltr"] .global & {
+        padding: 5px 5px 5px 10px;
+        border-right-color: #666;
+    }
+
+    .global & {
+        [dir="ltr"] & div {
+            padding-right: 20px;
+        }
+    }
+
+    .test7 {
+        .global & {
+            [dir="ltr"] & ::after {
+                text-align: right;
+            }
+        }
+    }
+}
+
+@supports (display: contents) and (display: grid) {
+    .test8 {
+        color: red;
+    }
+
+    [dir="rtl"] .test8 {
+        left: 10px;
+        text-align: left;
+    }
+
+    [dir="ltr"] .test8 {
+        right: 10px;
+        text-align: right;
+    }
+
+    @media screen and (max-width: 800px) {
+        [dir="rtl"] .test9 {
+            padding: 0 0.6em 0 1.7em;
+        }
+
+        [dir="ltr"] .test9 {
+            padding: 0 1.7em 0 0.6em;
+        }
+    }
+}
+
+@media screen and (max-width: 800px) {
+    @supports (display: contents) and (display: grid) {
+        [dir="rtl"] .test10 {
+            padding: 0 0.6em 0 1.7em;
+        }
+
+        [dir="ltr"] .test10 {
+            padding: 0 1.7em 0 0.6em;
+        }
+    }
+}
+
+.test11 {
+    .test12 {
+        @media (orientation: landscape) {
+            grid-auto-flow: column;
+
+            @media (min-width: 1024px) {
+                position: relative;
+                max-inline-size: 1024px;
+            }
+        }
+
+        @media screen and (min-width: 800px) {
+            background: none;
+            color: red;
+        }
+    }
+}
+
+.test11 {
+    [dir="rtl"] & .test12 {
+        @media (orientation: landscape) {
+            @media (min-width: 1024px) {
+                padding: 10px 5px 20px 2px;
+            }
+        }
+
+        @media screen and (min-width: 800px) {
+            left: 10px;
+        }
+    }
+
+    [dir="rtl"] & .test13 {
+        text-align: right;
+    }
+
+    [dir="rtl"] & .test13-left {
+        content: "\\f007";
+    }
+
+    [dir="rtl"] & .test13-right {
+        content: "\\f010";
+    }
+}
+
+.test11 {
+    [dir="ltr"] & .test12 {
+        @media (orientation: landscape) {
+            @media (min-width: 1024px) {
+                padding: 10px 2px 20px 5px;
+            }
+        }
+
+        @media screen and (min-width: 800px) {
+            right: 10px;
+        }
+    }
+
+    [dir="ltr"] & .test13 {
+        text-align: left;
+    }
+
+    [dir="ltr"] & .test13-left {
+        content: "\\f010";
+    }
+
+    [dir="ltr"] & .test13-right {
+        content: "\\f007";
+    }
+}
+
+@mixin padding {
+    padding-left: 10px;
+}
+
+.test14 {
+   @include padding;
+}
+
+@layer utilities {
+  [dir="rtl"] .sm\\:pl-8 {
+    @media (width >= 40rem) {
+      padding-left: calc(var(--spacing) * 8);
+    }
+  }
+
+  [dir="ltr"] .sm\\:pl-8 {
+    @media (width >= 40rem) {
+      padding-right: calc(var(--spacing) * 8);
+    }
+  }
+}"
+`;

@@ -56,6 +56,24 @@ runTests({}, (pluginOptions: PluginOptions): void => {
             expect(output.warnings()).toHaveLength(0);
         });
 
+        it('{source: ltr} prefixInnermostRules: true', (): void => {
+            const options: PluginOptions = { ...pluginOptions, source: Source.ltr, prefixInnermostRules: true };
+            const output = postcss([postcssRTLCSS(options)]).process(input);
+            expect(output.css).toMatchSpecificSnapshot(
+                createSnapshotFileName(BASE_NAME,'source-ltr-prefix-innermost-rules-true', pluginOptions.mode)
+            );
+            expect(output.warnings()).toHaveLength(0);
+        });
+
+        it('{source: rtl} processRuleNames: true prefixInnermostRules: true', (): void => {
+            const options: PluginOptions = { ...pluginOptions, source: Source.rtl, processRuleNames: true, prefixInnermostRules: true };
+            const output = postcss([postcssRTLCSS(options)]).process(input);
+            expect(output.css).toMatchSpecificSnapshot(
+                createSnapshotFileName(BASE_NAME,'source-rtl-process-rule-names-true-prefix-innermost-rules-true', pluginOptions.mode)
+            );
+            expect(output.warnings()).toHaveLength(0);
+        });
+
     });
 
 });

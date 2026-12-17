@@ -1,0 +1,388 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`[[Mode: combined]] prefixInnermostRules Option Tests:  {prefixInnermostRules: true} and custom prefixes 1`] = `
+".ltr .test1 {
+    padding-left: 10px;
+
+    @media (min-width: 640px) {
+        margin-left: 5px;
+    }
+}
+
+.test1 {
+    @media (min-width: 640px) {
+        .ltr & .test2 {
+            left: 0;
+        }
+    }
+
+    .ltr &:hover {
+        padding-left: 20px;
+    }
+
+    .ltr &::after {
+        right: 0;
+    }
+}
+
+.rtl .test1, .right-to-left .test1 {
+    padding-right: 10px;
+
+    @media (min-width: 640px) {
+        margin-right: 5px;
+    }
+}
+
+.test1 {
+    @media (min-width: 640px) {
+        .rtl & .test2, .right-to-left & .test2 {
+            right: 0;
+        }
+    }
+
+    .rtl &:hover, .right-to-left &:hover {
+        padding-right: 20px;
+    }
+
+    .rtl &::after, .right-to-left &::after {
+        left: 0;
+    }
+}
+
+.test3 {
+    color: red
+}
+
+.test3 {
+    .test4 {
+        .ltr & .test5 {
+            text-align: left;
+        }
+    }
+}
+
+.test3 {
+    .test4 {
+        .rtl & .test5, .right-to-left & .test5 {
+            text-align: right;
+        }
+    }
+}
+
+.test6 {
+    .ltr & > .test7, .ltr & + .test8 {
+        left: 0;
+    }
+
+    .ltr .test9 & {
+        right: 0;
+    }
+
+    .ltr & .test10\\&, .ltr & [data-label="&"] {
+        margin-left: 0;
+    }
+
+    .ltr [dir="rtl"] & .test11 {
+        left: 0;
+    }
+}
+
+.test6 {
+    .rtl & > .test7, .right-to-left & > .test7, .rtl & + .test8, .right-to-left & + .test8 {
+        right: 0;
+    }
+
+    .rtl .test9 &, .right-to-left .test9 & {
+        left: 0;
+    }
+
+    .rtl & .test10\\&, .right-to-left & .test10\\&, .rtl & [data-label="&"], .right-to-left & [data-label="&"] {
+        margin-right: 0;
+    }
+
+    .rtl [dir="rtl"] & .test11, .right-to-left [dir="rtl"] & .test11 {
+        right: 0;
+    }
+}
+
+.ltr .test12 {
+    padding-left: 1px;
+}
+
+.test12 {
+    @media (min-width: 640px) {
+        .test13 {
+            .ltr & .test14 {
+                margin-left: 1px;
+            }
+        }
+    }
+}
+
+.rtl .test12, .right-to-left .test12 {
+    padding-right: 1px;
+}
+
+.test12 {
+    @media (min-width: 640px) {
+        .test13 {
+            .rtl & .test14, .right-to-left & .test14 {
+                margin-right: 1px;
+            }
+        }
+    }
+}
+
+.ltr .test15 {
+    @include padding;
+    padding-left: 10px;
+}
+
+.test15 {
+    .ltr & .test16 {
+        margin-right: 5px;
+    }
+}
+
+.ltr .test17 {
+    @layer base {}
+    padding-left: 10px;
+}
+
+.test17 {
+    @layer base {}
+
+    .ltr & .test18 {
+        margin-right: 5px;
+    }
+}
+
+.ltr .test19 {
+    /* first comment of the declarations */
+    /* second comment of the declarations */
+    padding-left: 1px;
+    /* comment of the at-rule without rules */
+    @media (min-width: 640px) {
+        /* only comment of the at-rule */
+    }
+}
+
+.test19 {
+    /* comment of the nested rule */
+    .ltr & .test20 {
+        /* comment inside the nested rule */
+        margin-left: 1px;
+    }
+    /* comment of the at-rule with rules */
+    @supports (display: grid) {
+        .ltr & .test21 {
+            left: 0;
+        }
+    }
+    /* first trailing comment */
+    /* second trailing comment */
+}
+
+.test22 {
+    color: red;
+}
+
+.rtl .test22, .right-to-left .test22 {
+    left: 1px;
+}
+
+.test22 {
+    .rtl & .test23, .right-to-left & .test23 {
+        left: 2px;
+    }
+}
+
+.rtl .test24, .right-to-left .test24 {
+    left: 10px;
+}
+
+.test24 {
+    .rtl & .test25, .right-to-left & .test25 {
+        right: 5px;
+    }
+}
+
+@media (min-width: 640px) {
+    .rtl .test26, .right-to-left .test26 {
+        left: 0;
+    }
+}
+
+.ltr .test27 {
+    left: 0;
+}
+
+.test27 {
+    .ltr & .test28 {
+        left: 1px;
+    }
+
+    .test28 {
+        .ltr & .test29 {
+            left: 2px;
+        }
+    }
+}
+
+.rtl .test27, .right-to-left .test27 {
+    right: 0;
+}
+
+.test27 {
+    .rtl & .test28, .right-to-left & .test28 {
+        right: 1px;
+    }
+
+    .test28 {
+        .rtl & .test29, .right-to-left & .test29 {
+            right: 2px;
+        }
+    }
+}
+
+html.ltr {
+    .test30 {
+        margin-left: 1px;
+    }
+}
+
+html.rtl, html.right-to-left {
+    .test30 {
+        margin-right: 1px;
+    }
+}
+
+.ltr:root {
+    .test31 {
+        margin-left: 1px;
+    }
+}
+
+.rtl:root, .right-to-left:root {
+    .test31 {
+        margin-right: 1px;
+    }
+}
+
+.test32 {
+    @scope (&) {
+        .ltr :scope {
+            margin-left: 1px;
+        }
+    }
+
+    @scope (&) {
+        .ltr & .test35 {
+            margin-left: 1px;
+        }
+    }
+
+    .ltr & > & {
+        margin-left: 1px;
+    }
+
+    .ltr & .test33/* & */.test34 {
+        margin-left: 1px;
+    }
+}
+
+.test32 {
+    @scope (&) {
+        .rtl :scope, .right-to-left :scope {
+            margin-right: 1px;
+        }
+    }
+
+    @scope (&) {
+        .rtl & .test35, .right-to-left & .test35 {
+            margin-right: 1px;
+        }
+    }
+
+    .rtl & > &, .right-to-left & > & {
+        margin-right: 1px;
+    }
+
+    .rtl & .test33/* & */.test34, .right-to-left & .test33/* & */.test34 {
+        margin-right: 1px;
+    }
+}
+
+[dir="rtl"] .test36 {
+    .ltr & .test37 {
+        margin-left: 1px;
+    }
+}
+
+[dir="rtl"] .test38 {
+    .ltr & .test39 {
+        margin-left: 1px;
+    }
+}
+
+[dir="rtl"] .test38 {
+    .rtl & .test39, .right-to-left & .test39 {
+        margin-right: 1px;
+    }
+}
+
+.test40 {
+    [dir="rtl"] & .test41 {
+        .ltr & .test42 {
+            margin-left: 1px;
+        }
+    }
+}
+
+.test40 {
+    [dir="rtl"] & .test41 {
+        .rtl & .test42, .right-to-left & .test42 {
+            margin-right: 1px;
+        }
+    }
+}
+
+.test43 {
+    &:not(:root) {
+        .ltr & .test44 {
+            margin-left: 1px;
+        }
+    }
+
+    .test45[data-label=":root"] {
+        .ltr & .test46 {
+            margin-left: 1px;
+        }
+    }
+}
+
+.test43 {
+    &:not(:root) {
+        .rtl & .test44, .right-to-left & .test44 {
+            margin-right: 1px;
+        }
+    }
+
+    .test45[data-label=":root"] {
+        .rtl & .test46, .right-to-left & .test46 {
+            margin-right: 1px;
+        }
+    }
+}
+
+.rtl [dir="rtl"] .test47, .right-to-left [dir="rtl"] .test47 {
+    margin-left: 1px;
+}
+
+[dir="rtl"] .test47 {
+    .rtl & .test48, .right-to-left & .test48 {
+        left: 0;
+    }
+}
+"
+`;

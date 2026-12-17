@@ -19,7 +19,12 @@ import {
 } from '@utilities/directives';
 import { walkContainer } from '@utilities/containers';
 import { cleanRuleRawsBefore, addToIgnoreRulesInDiffMode } from '@utilities/rules';
-import { addSelectorPrefixes, hasSelectorsPrefixed } from '@utilities/selectors';
+import {
+    addContainerPrefixes,
+    addInnermostPrefixes,
+    addSelectorPrefixes,
+    hasSelectorsPrefixed
+} from '@utilities/selectors';
 
 export const parseRules = (
     parsers: Parsers,
@@ -35,6 +40,7 @@ export const parseRules = (
         source,
         ltrPrefix,
         rtlPrefix,
+        prefixInnermostRules
     } = store.options;
 
     walkContainer(
@@ -56,23 +62,25 @@ export const parseRules = (
                     }
                 );
                 if (mode !== Mode.diff) {
-                    root.walkRules((rule: Rule): void => {
-                        addSelectorPrefixes(
-                            rule,
-                            (
-                                (
-                                    !sourceDirectiveValue &&
-                                    source === Source.ltr
-                                ) ||
-                                (
-                                    sourceDirectiveValue &&
-                                    sourceDirectiveValue === Source.ltr
-                                )
-                            )
-                                ? rtlPrefix
-                                : ltrPrefix
-                        );
-                    });
+                    const prefix = (
+                        (
+                            !sourceDirectiveValue &&
+                            source === Source.ltr
+                        ) ||
+                        (
+                            sourceDirectiveValue &&
+                            sourceDirectiveValue === Source.ltr
+                        )
+                    )
+                        ? rtlPrefix
+                        : ltrPrefix;
+                    if (prefixInnermostRules) {
+                        addInnermostPrefixes(root, prefix);
+                    } else {
+                        root.walkRules((rule: Rule): void => {
+                            addSelectorPrefixes(rule, prefix);
+                        });
+                    }
                 }
                 comment.replaceWith(root.nodes);
                 return;
@@ -109,7 +117,7 @@ export const parseRules = (
 
             if (freezeDirectiveActive) {
                 if (mode === Mode.combined) {
-                    addSelectorPrefixes(
+                    addContainerPrefixes(
                         rule,
                         (
                             (

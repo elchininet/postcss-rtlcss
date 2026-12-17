@@ -158,6 +158,7 @@ const defaultOptions = (): PluginOptionsNormalized => ({
     rtlPrefix: '[dir="rtl"]',
     bothPrefix: '[dir]',
     prefixSelectorTransformer: null,
+    prefixInnermostRules: false,
     safeBothPrefix: false,
     ignorePrefixedRules: true,
     source: Source.ltr,
@@ -209,6 +210,9 @@ const normalizeOptions = (options: PluginOptions): PluginOptionsNormalized => {
     }
     if (isFunction(options.prefixSelectorTransformer)) {
         returnOptions.prefixSelectorTransformer = options.prefixSelectorTransformer;
+    }
+    if (isBoolean(options.prefixInnermostRules)) {
+        returnOptions.prefixInnermostRules = options.prefixInnermostRules;
     }
     if (isBoolean(options.safeBothPrefix)) {
         returnOptions.safeBothPrefix = options.safeBothPrefix;

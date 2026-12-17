@@ -1,0 +1,378 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`[[Mode: combined]] prefixInnermostRules Option Tests:  {prefixInnermostRules: true} and prefixSelectorTransformer 1`] = `
+".test1:where(:dir(ltr)) {
+    padding-left: 10px;
+
+    @media (min-width: 640px) {
+        margin-left: 5px;
+    }
+}
+
+.test1 {
+    @media (min-width: 640px) {
+        & .test2:where(:dir(ltr)) {
+            left: 0;
+        }
+    }
+
+    &:hover:where(:dir(ltr)) {
+        padding-left: 20px;
+    }
+
+    &:where(:dir(ltr))::after {
+        right: 0;
+    }
+}
+
+.test1:where(:dir(rtl)) {
+    padding-right: 10px;
+
+    @media (min-width: 640px) {
+        margin-right: 5px;
+    }
+}
+
+.test1 {
+    @media (min-width: 640px) {
+        & .test2:where(:dir(rtl)) {
+            right: 0;
+        }
+    }
+
+    &:hover:where(:dir(rtl)) {
+        padding-right: 20px;
+    }
+
+    &:where(:dir(rtl))::after {
+        left: 0;
+    }
+}
+
+.test3 {
+    color: red
+}
+
+.test3 {
+    .test4 {
+        & .test5:where(:dir(ltr)) {
+            text-align: left;
+        }
+    }
+}
+
+.test3 {
+    .test4 {
+        & .test5:where(:dir(rtl)) {
+            text-align: right;
+        }
+    }
+}
+
+.test6 {
+    [dir="rtl"] & .test11 {
+        left: 0;
+    }
+}
+
+.test6 {
+    & > .test7:where(:dir(ltr)), & + .test8:where(:dir(ltr)) {
+        left: 0;
+    }
+
+    .test9 &:where(:dir(ltr)) {
+        right: 0;
+    }
+
+    & .test10\\&:where(:dir(ltr)), & [data-label="&"]:where(:dir(ltr)) {
+        margin-left: 0;
+    }
+}
+
+.test6 {
+    & > .test7:where(:dir(rtl)), & + .test8:where(:dir(rtl)) {
+        right: 0;
+    }
+
+    .test9 &:where(:dir(rtl)) {
+        left: 0;
+    }
+
+    & .test10\\&:where(:dir(rtl)), & [data-label="&"]:where(:dir(rtl)) {
+        margin-right: 0;
+    }
+}
+
+.test12:where(:dir(ltr)) {
+    padding-left: 1px;
+}
+
+.test12 {
+    @media (min-width: 640px) {
+        .test13 {
+            & .test14:where(:dir(ltr)) {
+                margin-left: 1px;
+            }
+        }
+    }
+}
+
+.test12:where(:dir(rtl)) {
+    padding-right: 1px;
+}
+
+.test12 {
+    @media (min-width: 640px) {
+        .test13 {
+            & .test14:where(:dir(rtl)) {
+                margin-right: 1px;
+            }
+        }
+    }
+}
+
+.test15:where(:dir(ltr)) {
+    @include padding;
+    padding-left: 10px;
+}
+
+.test15 {
+    & .test16:where(:dir(ltr)) {
+        margin-right: 5px;
+    }
+}
+
+.test17:where(:dir(ltr)) {
+    @layer base {}
+    padding-left: 10px;
+}
+
+.test17 {
+    @layer base {}
+
+    & .test18:where(:dir(ltr)) {
+        margin-right: 5px;
+    }
+}
+
+.test19:where(:dir(ltr)) {
+    /* first comment of the declarations */
+    /* second comment of the declarations */
+    padding-left: 1px;
+    /* comment of the at-rule without rules */
+    @media (min-width: 640px) {
+        /* only comment of the at-rule */
+    }
+}
+
+.test19 {
+    /* comment of the nested rule */
+    & .test20:where(:dir(ltr)) {
+        /* comment inside the nested rule */
+        margin-left: 1px;
+    }
+    /* comment of the at-rule with rules */
+    @supports (display: grid) {
+        & .test21:where(:dir(ltr)) {
+            left: 0;
+        }
+    }
+    /* first trailing comment */
+    /* second trailing comment */
+}
+
+.test22 {
+    color: red;
+}
+
+.test22:where(:dir(rtl)) {
+    left: 1px;
+}
+
+.test22 {
+    & .test23:where(:dir(rtl)) {
+        left: 2px;
+    }
+}
+
+.test24:where(:dir(rtl)) {
+    left: 10px;
+}
+
+.test24 {
+    & .test25:where(:dir(rtl)) {
+        right: 5px;
+    }
+}
+
+@media (min-width: 640px) {
+    .test26:where(:dir(rtl)) {
+        left: 0;
+    }
+}
+
+.test27:where(:dir(ltr)) {
+    left: 0;
+}
+
+.test27 {
+    & .test28:where(:dir(ltr)) {
+        left: 1px;
+    }
+
+    .test28 {
+        & .test29:where(:dir(ltr)) {
+            left: 2px;
+        }
+    }
+}
+
+.test27:where(:dir(rtl)) {
+    right: 0;
+}
+
+.test27 {
+    & .test28:where(:dir(rtl)) {
+        right: 1px;
+    }
+
+    .test28 {
+        & .test29:where(:dir(rtl)) {
+            right: 2px;
+        }
+    }
+}
+
+html:where(:dir(ltr)) {
+    .test30 {
+        margin-left: 1px;
+    }
+}
+
+html:where(:dir(rtl)) {
+    .test30 {
+        margin-right: 1px;
+    }
+}
+
+:root:where(:dir(ltr)) {
+    .test31 {
+        margin-left: 1px;
+    }
+}
+
+:root:where(:dir(rtl)) {
+    .test31 {
+        margin-right: 1px;
+    }
+}
+
+.test32 {
+    @scope (&) {
+        :scope:where(:dir(ltr)) {
+            margin-left: 1px;
+        }
+    }
+
+    @scope (&) {
+        & .test35:where(:dir(ltr)) {
+            margin-left: 1px;
+        }
+    }
+
+    & > &:where(:dir(ltr)) {
+        margin-left: 1px;
+    }
+
+    & .test33/* & */.test34:where(:dir(ltr)) {
+        margin-left: 1px;
+    }
+}
+
+.test32 {
+    @scope (&) {
+        :scope:where(:dir(rtl)) {
+            margin-right: 1px;
+        }
+    }
+
+    @scope (&) {
+        & .test35:where(:dir(rtl)) {
+            margin-right: 1px;
+        }
+    }
+
+    & > &:where(:dir(rtl)) {
+        margin-right: 1px;
+    }
+
+    & .test33/* & */.test34:where(:dir(rtl)) {
+        margin-right: 1px;
+    }
+}
+
+[dir="rtl"] .test36 {
+    .test37 {
+        margin-left: 1px;
+    }
+}
+
+[dir="rtl"] .test38 {
+    & .test39:where(:dir(ltr)) {
+        margin-left: 1px;
+    }
+}
+
+.test40 {
+    [dir="rtl"] & .test41 {
+        & .test42:where(:dir(ltr)) {
+            margin-left: 1px;
+        }
+    }
+}
+
+.test40 {
+    [dir="rtl"] & .test41 {
+        & .test42:where(:dir(rtl)) {
+            margin-right: 1px;
+        }
+    }
+}
+
+.test43 {
+    &:not(:root) {
+        & .test44:where(:dir(ltr)) {
+            margin-left: 1px;
+        }
+    }
+
+    .test45[data-label=":root"] {
+        & .test46:where(:dir(ltr)) {
+            margin-left: 1px;
+        }
+    }
+}
+
+.test43 {
+    &:not(:root) {
+        & .test44:where(:dir(rtl)) {
+            margin-right: 1px;
+        }
+    }
+
+    .test45[data-label=":root"] {
+        & .test46:where(:dir(rtl)) {
+            margin-right: 1px;
+        }
+    }
+}
+
+[dir="rtl"] .test47 {
+    margin-left: 1px;
+
+    .test48 {
+        left: 0;
+    }
+}
+"
+`;

@@ -349,6 +349,7 @@ All the options are optional, and a default value will be used if any of them is
 | [rtlPrefix](#ltrprefix-and-rtlprefix)                   | `string` or `string[]`    | `[dir="rtl"]`   | Prefix to use in the right-to-left CSS rules                 |
 | [bothPrefix](#bothprefix)                               | `string` or `string[]`    | `[dir]`         | Prefix to create a new rule that affects both directions when the specificity of the ltr or rtl rules will override its declarations |
 | [prefixSelectorTransformer](#prefixselectortransformer) | `function`                | `null`          | Transform function to have more control over the selectors prefixing logic |
+| [prefixInnermostRules](#prefixinnermostrules)           | `boolean`                 | `false`         | Add the prefixes to the innermost rules of a nested tree instead of the top rule |
 | [safeBothPrefix](#safebothprefix)                       | `boolean`                 | `false`         | Add the `bothPrefix` to those declarations that can be affected by the direction to avoid them being overridden by specificity |
 | [ignorePrefixedRules](#ignoreprefixedrules)             | `boolean`                 | `true`          | Ignores rules that have been prefixed with some of the prefixes contained in `ltrPrefix`, `rtlPrefix`, or `bothPrefix` |
 | [source](#source)                                       | `Source (string)`         | `Source.ltr`    | The direction from which the final CSS will be generated     |
@@ -600,6 +601,144 @@ const options = {
 
 .container > [dir] > .test1 {
     padding-inline-end: 20px;
+}
+```
+
+---
+
+## prefixInnermostRules
+
+By default, the prefixes of a nested tree of rules are added to its top rule. If this option is `true`, they are added to the innermost rules instead, the ones containing the declarations. Combined with [prefixSelectorTransformer](#prefixselectortransformer), this allows putting the prefix in the selector of the element that the declarations apply to.
+
+>[!NOTE]
+>* A nested selector that doesn't contain the nesting selector (`&`), or that starts with a combinator, gets it before being prefixed, so `.child` is prefixed as `& .child`, `> .child` as `& > .child`, and `> &` as `& > &`. Inside a `@scope` rule, `:scope` also counts as the nesting selector. This is also the selector that `prefixSelectorTransformer` receives, so the place of the prefix inside the selector is decided by the default prefixing logic or by the transformer.
+>* With the default prefixing logic, a nested selector containing the nesting selector in the middle is prefixed at its start, so in `.test1 { .theme & { ... } }` the prefix goes before `.theme` (`[dir="ltr"] .theme &`) instead of between `.theme` and `.test1` (`.theme [dir="ltr"] .test1`).
+>* If a rule contains declarations and also nested rules, its declarations are moved to a new prefixed rule placed before it, and the nested rules are prefixed inside of the original rule, so a prefix is never applied twice. The declarations written after nested rules are moved before them.
+>* Rules that target `html` or `:root` get the prefix in themselves as without this option (e.g. `html[dir="ltr"]`), and the rules nested inside them are not prefixed. If the top rule of a nested tree is already prefixed, the tree is prefixed as without this option.
+>* This option has no effect in `diff` mode, because no prefixes are added in that mode.
+
+##### input
+
+```css
+.test1 {
+    padding-left: 10px;
+    .test2 {
+        margin-left: 5px;
+    }
+    &:hover {
+        left: 0;
+    }
+}
+```
+
+If `prefixInnermostRules` is `false` (default):
+
+##### output
+
+```css
+[dir="ltr"] .test1 {
+    padding-left: 10px;
+
+    .test2 {
+        margin-left: 5px;
+    }
+
+    &:hover {
+        left: 0;
+    }
+}
+
+[dir="rtl"] .test1 {
+    padding-right: 10px;
+
+    .test2 {
+        margin-right: 5px;
+    }
+
+    &:hover {
+        right: 0;
+    }
+}
+```
+
+If `prefixInnermostRules` is `true`:
+
+##### output
+
+```css
+[dir="ltr"] .test1 {
+    padding-left: 10px;
+}
+
+.test1 {
+    [dir="ltr"] & .test2 {
+        margin-left: 5px;
+    }
+
+    [dir="ltr"] &:hover {
+        left: 0;
+    }
+}
+
+[dir="rtl"] .test1 {
+    padding-right: 10px;
+}
+
+.test1 {
+    [dir="rtl"] & .test2 {
+        margin-right: 5px;
+    }
+
+    [dir="rtl"] &:hover {
+        right: 0;
+    }
+}
+```
+
+If `prefixInnermostRules` is `true` and a `prefixSelectorTransformer` function is set:
+
+```javascript
+const options = {
+    prefixInnermostRules: true,
+    prefixSelectorTransformer: function (prefix, selector) {
+        if (prefix === '[dir="ltr"]' || prefix === '[dir="rtl"]') {
+            const direction = prefix === '[dir="ltr"]' ? 'ltr' : 'rtl';
+            // placed before the pseudo-element at the end of the selector if there is one
+            return selector.replace(/(::[\w-]+)?$/, `:where(:dir(${direction}))$1`);
+        }
+    }
+};
+```
+
+##### output
+
+```css
+.test1:where(:dir(ltr)) {
+    padding-left: 10px;
+}
+
+.test1 {
+    & .test2:where(:dir(ltr)) {
+        margin-left: 5px;
+    }
+
+    &:hover:where(:dir(ltr)) {
+        left: 0;
+    }
+}
+
+.test1:where(:dir(rtl)) {
+    padding-right: 10px;
+}
+
+.test1 {
+    & .test2:where(:dir(rtl)) {
+        margin-right: 5px;
+    }
+
+    &:hover:where(:dir(rtl)) {
+        right: 0;
+    }
 }
 ```
 
