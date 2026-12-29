@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       rtlcss:
-        specifier: 4.4.0
-        version: 4.4.0
+        specifier: 4.6.0
+        version: 4.6.0
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -5158,6 +5158,11 @@ packages:
 
   rtlcss@4.4.0:
     resolution: {integrity: sha512-e0maE9cqS/iSg9WCKj7R66KmpRLUo2AK/1pbHs5y2Omlk/YBPQ31RhxpATQVoPgORr1Ke36zALoJwBF7uxZdzg==}
+    engines: {node: '>=12.0.0'}
+    hasBin: true
+
+  rtlcss@4.6.0:
+    resolution: {integrity: sha512-VDlguCDevsmypU9NHOcO0pLEkKJ+tFgAI73BU4zVg+dSGkxNHOtgpVbW0hUxLofmoVS/rM4W6/ap+9OqYxK+2w==}
     engines: {node: '>=12.0.0'}
     hasBin: true
 
@@ -11323,6 +11328,13 @@ snapshots:
       - supports-color
 
   rtlcss@4.4.0:
+    dependencies:
+      escalade: 3.2.0
+      picocolors: 1.1.1
+      postcss: 8.5.26
+      strip-json-comments: 3.1.1
+
+  rtlcss@4.6.0:
     dependencies:
       escalade: 3.2.0
       picocolors: 1.1.1
